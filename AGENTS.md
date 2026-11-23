@@ -18,6 +18,11 @@
 - Read `packages/desktop/AGENTS.md` before making changes inside `packages/desktop`.
 - Compiling `packages/cli` (`bun run build` / `bun run build:node`) embeds the Rune Web bundle from `packages/desktop/target/web`: build it first with `cd packages/desktop && pwsh scripts/web.ps1 -NoServe`, set `OPENCODE_WEB_DIR` to a prebuilt bundle, or pass `--skip-web-ui` for a headless CLI build.
 
+## Local zom build
+
+- Rebuild and install the local zom binary with `script/zom-build.sh`; it pins `OPENCODE_CHANNEL=zom`, installs by atomic rename, and fails if the built version does not report the `zom` channel. Do not assemble the build command by hand.
+- The channel names the background service registration (`~/.local/state/opencode/service-<channel>.json`) and the version string, so a build made with the branch-name fallback registers yet another service. The session database is not affected: `packages/cli/src/database-path.ts` pins it to `opencode.db` for every channel. The same pin is in `.github/workflows/zom-release.yml`.
+
 ## TUI Stories
 
 - When a user asks for a TUI story, add a fixture-driven story under `packages/tui/src/feature-plugins/system/storybook` and register it in `index.tsx`.
